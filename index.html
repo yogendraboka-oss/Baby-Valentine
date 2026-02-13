@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to bottom, #ff4d6d, #ff758f);
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+/* HEART ANIMATION */
+.heart{
+  position: fixed;
+  bottom: -20px;
+  color: rgba(255,255,255,0.8);
+  animation: floatUp 6s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes floatUp{
+  0%{ transform: translateY(0); opacity:1;}
+  100%{ transform: translateY(-110vh); opacity:0;}
+}
+
+button{
+  padding:12px 28px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+.yes{ background:#4CAF50; color:white;}
+.no{ background:#f44336; color:white;}
+
+img{
+  width:220px;
+  border-radius:50%;
+  border:5px solid white;
+  margin:20px 0;
+}
+
+.container{
+  padding:40px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+  <img src="sandhya.jpg" alt="Sandhya ❤️">
+  <h1>Sandhya ❤️ Will You Be My Valentine ?</h1>
+  <button class="yes" onclick="step1()">Yes</button>
+  <button class="no" onclick="funnyNo()">No</button>
+</div>
+
+<script>
+// HEART GENERATOR
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},300);
+
+function funnyNo(){
+  alert("chupchap yes click garnus 😤❤️");
+}
+
+function step1(){
+document.getElementById("content").innerHTML=`
+<img src="sandhya.jpg">
+<h2>Thathyoo Timi Yes Garxau Vanera...!!</h2>
+<p>Mero lovely budii honi ta..!! 💋❤️</p>
+<p><b>timro Lagi gift xa herxau ?</b></p>
+<button class="yes" onclick="step2()">Yes</button>
+<button class="no" onclick="giftNo()">No</button>
+`;
+}
+
+function giftNo(){
+  alert("k Rey gift CHAIDAINA Rey ? Kaan maa Hanam tei aayara 😡");
+}
+
+function step2(){
+document.getElementById("content").innerHTML=`
+<p>Ma timro life maa hunu nai timro sabai Vanda Thulo gift ho ..😭💋😽</p>
+<p>Ajai K chaiyo babe ?</p>
+<button class="yes" onclick="step3()">Yes</button>
+<button class="no" onclick="funnyNo()">No</button>
+`;
+}
+
+function step3(){
+document.getElementById("content").innerHTML=`
+<p><b>aba last gift</b></p>
+<p>Hai herney Vaya yes maa click garnus</p>
+<button class="yes" onclick="finalYes()">Yes</button>
+<button class="no" onclick="funnyNo()">No</button>
+`;
+}
+
+function finalYes(){
+document.getElementById("content").innerHTML=`
+<img src="sandhya.jpg">
+<h2>Baby I really love Youuu.. 💋❤️</h2>
+<p>
+Ma timi sadai haseko herna chahanxuu ...<br>
+Jati jhagda Vaya Pani jati risaya pani na boley Pani<br>
+Yo man Maa sadai timi xauu Ra sadai rahaney xauu 💞
+</p>
+<h3>Timro Pyarooo Subashhh....</h3>
+<h2>Happy Valentine's Day Mero Sanuu ❤️🌹</h2>
+`;
+}
+</script>
+
+</body>
+</html>
+
